@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <meta name="description" content="Ranjithkumar Murugarasu, Senior Design Verification Engineer in Singapore. Explore nine ASIC and SoC verification projects, engineering case studies and technical talks.">
-<link rel="preload" as="image" href="assets/portrait.webp" fetchpriority="high"><link rel="preload" as="font" type="font/woff" crossorigin href="assets/inter.woff"><title>Ranjithkumar Murugarasu · Senior Design Verification Engineer</title>
+<link rel="preload" as="image" href="assets/portrait.webp?v=f2a61fc4" fetchpriority="high"><link rel="preload" as="font" type="font/woff" crossorigin href="assets/inter.woff"><title>Ranjithkumar Murugarasu · Senior Design Verification Engineer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='black' width='100' height='100' rx='18'/%3E%3Cg transform='translate(6 24) scale(.52)' fill='white'%3E%3Cpath d='M0 100V0H53C92.6 0 93 51 60 63.5L91 100H62.5L26 55L31 45H51C68 45 68 22 51 22H24V100ZM90 0H111V34L139 0H168L126 48L168 100H138L111 65V100L90 72Z'/%3E%3C/g%3E%3C/svg%3E">
 <style>@font-face{font-family:Inter;src:url(assets/inter.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:DM;src:url(assets/dm.woff) format("woff");font-weight:400;font-display:swap}
@@ -356,21 +356,26 @@ html.night .reading{--paper:#0c1017;--ink2:#f4f6fb;--quiet:#c0c8d8;--fine:#a0b0c
 #portfolio .records p+p{margin-top:1.5em}
 .records strong,.records span{display:block}
 .records strong{font-size:1.13em;line-height:1.3;margin-bottom:.26em}
-#portfolio #contact{background:#010205;isolation:isolate;overflow:hidden}
+#portfolio #contact{background:#010205;isolation:isolate;overflow:hidden;scroll-margin-block-start:calc(-1 * var(--nav))}
+/* Keep the title and actions together between the fixed header and the final row.
+   Allow natural reflow if the user increases the text size. */
+#contact>.bound{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);min-height:100vh;min-height:100dvh;padding-top:calc(clamp(4.25rem,4.65vw,5.1rem) + env(safe-area-inset-top,0px))}
 #contact:after{content:"";position:absolute;inset:auto 0 0;height:10rem;pointer-events:none;z-index:-1;background:linear-gradient(transparent,#010205bb 66%,#010205c7)}
-.contactintro{padding:calc(1.15*var(--pad)) 0 clamp(12rem,21vw,25rem);text-align:center}
+.contactintro{align-self:center;padding:clamp(1rem,3dvh,2.5rem) 0 clamp(2rem,10dvh,7.5rem);text-align:center}
 #clock{margin-left:.65em;font:400 .96em Detail,monospace}
-#portfolio #contact h2{font-size:clamp(3rem,6.4vw,7.7rem)}
-#portfolio .contactintro .lede{margin:1.25em auto;max-width:33em}
+#portfolio #contact h2{font-size:clamp(3rem,min(6.4vw,12.2dvh),7.7rem)}
+#portfolio .contactintro .eyebrow{margin-bottom:clamp(.75rem,2.25dvh,1.6rem)}
+#portfolio .contactintro .lede{font-size:clamp(1.06rem,min(1.55vw,2.86dvh),1.66rem);margin:clamp(.85rem,3.1dvh,2.15rem) auto;max-width:33em;text-wrap:balance}
 .contactaddress,.contactintro .jumpair{justify-content:center;display:flex;align-items:center;gap:.9em;position:relative}
 .contactintro .jumpair{gap:1.7em;margin-top:.5em}
-.contactaddress a{font-size:clamp(1.26rem,2.4vw,2.75rem);letter-spacing:-.046em;line-height:1.2}
+.contactaddress a{font-size:clamp(1.26rem,min(2.4vw,4.5dvh),2.75rem);letter-spacing:-.046em;line-height:1.2;overflow-wrap:anywhere}
 .contactaddress .disc{font-size:.9em}
 #portfolio .contactintro .out{color:var(--blue)}
-#copyStatus{position:absolute;bottom:-6rem;margin-top:.4em;font-size:.94em;color:#effaff;background:#121822;border-radius:.5em;text-align:center}
+#copyStatus{position:absolute;bottom:calc(100% + .25rem);z-index:1;font-size:.94em;color:#effaff;background:#121822;border-radius:.5em;text-align:center}
 #copyStatus:not(:empty){padding:.4em .9em}
 #waferEnd{position:absolute;bottom:0;left:50%;width:max(120vw,920px);height:auto;z-index:-1;transform:translate(-50%,51%) scaleY(.73);mask-image:linear-gradient(0deg,transparent,#000 62%,#000 84%,transparent)}
-.finish{color:#e3e6ef;border-top:1px solid #fff2;padding:1.3rem 0;font-size:.95em;text-shadow:0 1px 6px black}
+.finish{color:#e3e6ef;border-top:1px solid #fff2;padding:clamp(.69rem,2.15dvh,1.3rem) 0;font-size:.95em;text-shadow:0 1px 6px black}
+#contact .finish{padding-bottom:max(clamp(.69rem,2.15dvh,1.3rem),env(safe-area-inset-bottom,0px))}
 .finish span{display:flex;align-items:center;gap:1em}
 .finish span svg{width:40px}
 .theme{gap:.5em}
@@ -495,6 +500,24 @@ html.night .reading{--paper:#0c1017;--ink2:#f4f6fb;--quiet:#c0c8d8;--fine:#a0b0c
  #caseLabels #clearLbl{top:48%}
  .controls{bottom:2.5%}
  #portfolio .controls .info{margin-top:.5em;font-size:.79rem}
+ .contactintro{padding-block:1rem 1.3rem}
+ #portfolio #contact h2{font-size:clamp(2.1rem,11vw,3.2rem)}
+ #portfolio .contactintro .lede{font-size:1rem;line-height:1.36;margin:.86rem auto}
+ #portfolio .contactintro .eyebrow{font-size:.95rem;margin-bottom:.66rem}
+ .contactintro .jumpair{font-size:.94rem;gap:.2rem 1rem;margin-top:.15rem}
+ #contact .finish{padding-top:.66rem;gap:.2rem}
+ #contact .finish span{margin-bottom:0}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #contact>.bound{padding-top:calc(65px + env(safe-area-inset-top,0px))}
+ .contactintro{padding-block:.5rem .65rem}
+ #portfolio .contactintro .eyebrow{font-size:.88rem;line-height:1.18;margin-bottom:.4rem}
+ #portfolio #contact h2{font-size:clamp(1.85rem,min(6vw,10.8dvh),3.35rem);line-height:1}
+ #portfolio .contactintro .lede{font-size:clamp(.87rem,3.68dvh,1.06rem);line-height:1.31;max-width:42em;margin:.55rem auto}
+ .contactintro .jumpair{margin-top:0;font-size:.93rem}
+ #contact .finish{font-size:.81rem;flex-wrap:nowrap;gap:.6rem;padding:.28rem 0 max(.28rem,env(safe-area-inset-bottom,0px))}
+ #contact .finish span{width:auto;margin:0;gap:.48rem}
+ #contact .finish span svg{width:29px}
 }
 @media(max-width:359px){
  .macro button{width:26px}
@@ -815,6 +838,22 @@ html.night .reading{--paper:#0c1017;--ink2:#f4f6fb;--quiet:#c0c8d8;--fine:#a0b0c
  #portfolio .writing .bound,#teaching .bound{max-width:1100px}
 }
 
+/* Match the square photograph to the wafer opening, keeping its original proportions. */
+#person{left:72%;top:max(5rem,12.5%);width:min(39.4vw,57.5vh);mask-image:linear-gradient(to bottom,#000 76%,#000d 84%,transparent 99.85%)}
+#person svg{mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+@media(min-aspect-ratio:95/100) and (max-aspect-ratio:132/100){
+ #person{left:72.2%;width:min(46vw,58vh);top:max(5rem,15.5%)}
+}
+@media(max-aspect-ratio:94/100){
+ #person{left:47.8%;width:min(93vw,43.5dvh);top:calc(37.4% + env(safe-area-inset-top,0px))}
+}
+@media(min-aspect-ratio:51/100) and (max-aspect-ratio:94/100){
+ #person{top:calc(40.6% + env(safe-area-inset-top,0px))}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #person{top:max(3.7rem,14%);width:min(43vw,57vh)}
+}
+
 </style>
 </head>
 
@@ -829,14 +868,14 @@ html.night .reading{--paper:#0c1017;--ink2:#f4f6fb;--quiet:#c0c8d8;--fine:#a0b0c
  </header><main><div id="introtrack"><div id="scene">
  <div id="studio" aria-hidden="true"></div>
  <div id="person" aria-hidden="true">
-   <svg viewBox="0 0 1122 1402" xmlns="http://www.w3.org/2000/svg" width="1122" height="1402" preserveAspectRatio="xMidYMid meet">
+   <svg viewBox="0 0 1068 1068" xmlns="http://www.w3.org/2000/svg" width="1068" height="1068" preserveAspectRatio="xMidYMid meet">
     <defs>
-      <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1122" height="1402" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.4"/></filter>
-      <mask maskUnits="userSpaceOnUse" id="silhouette" x="0" y="0" width="1122" height="1402">
-       <path fill="white" filter="url(#soft)" d="M0 1402 L0 1080 Q12 991 55 980 L109 959 L176 933 L243 902 L307 872 L347 856 L367 844 L385 824 L405 792 L413 783 L414 765 Q379 717 372 677 L368 629 Q348 627 347 600 Q317 533 323 502 Q330 468 363 495 L367 500 L361 478 L357 468 L353 457 L347 441 L342 430 L336 414 L330 400 L320 380 L315 368 L312 350 L311 332 L313 319 L319 302 L326 290 L333 283 L337 273 L342 262 L351 248 L354 241 L363 232 L374 221 L381 219 L388 209 L397 199 L403 196 L414 187 L423 181 L431 172 L445 168 L453 159 L463 155 L477 153 L492 151 L505 155 L515 148 L526 146 L532 142 L551 144 L565 141 L581 145 L595 152 L614 151 L630 151 L643 155 L660 164 L670 172 L678 183 L687 180 L705 177 L715 185 L727 191 L734 201 L747 211 L755 227 L770 239 L777 260 L785 277 L791 288 L798 306 L805 320 L808 337 L807 354 L802 371 L796 389 L790 398 L787 413 L784 430 L777 448 L772 466 L766 484 L764 495 Q790 468 802 489 Q814 506 805 536 L785 594 Q789 617 766 628 L761 662 Q751 712 732 754 L733 770 L752 796 L761 810 L776 825 L797 841 L826 858 L859 872 L894 889 L931 904 L972 918 L1003 931 L1054 949 L1122 975 L1122 1402Z"/>
+      <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1068" height="1068" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.05"/></filter>
+      <mask maskUnits="userSpaceOnUse" id="silhouette" x="0" y="0" width="1068" height="1068">
+       <path fill="white" filter="url(#soft)" d="M0 1068 L0 893 Q16 866 47 858 C125 829 189 803 298 771 Q314 756 329 745 L350 718 Q362 700 376 701 Q382 687 393 684 L392 641 C378 614 365 566 365 529 Q344 530 335 498 C325 471 315 431 318 414 Q323 370 359 393 C349 370 346 349 342 320 Q327 299 330 279 Q318 250 323 237 C330 202 344 170 377 145 Q399 130 417 122 Q431 111 453 115 Q466 68 504 58 Q528 60 550 55 L590 57 Q627 57 653 78 Q669 89 685 92 C740 108 757 134 771 158 L793 205 Q812 239 828 274 Q832 294 812 317 Q804 358 780 400 Q806 388 804 425 Q802 462 779 521 Q775 542 752 537 C749 579 734 620 699 666 L693 717 Q707 723 734 761 L783 794 Q931 841 1034 866 Q1053 871 1068 893 L1068 1068Z"/>
       </mask>
     </defs>
-    <image mask="url(#silhouette)" width="1122" height="1402" href="assets/portrait.webp"/>
+    <image mask="url(#silhouette)" width="1068" height="1068" href="assets/portrait.webp?v=f2a61fc4"/>
    </svg>
  </div>
  <div class="art" aria-hidden="true">
@@ -1828,7 +1867,9 @@ function navTo(k,smooth=true){
  const tar=id(k);if(!tar)return;
  if(tar.tagName!=='DETAILS'){tar.setAttribute('tabindex','-1');tar.focus({preventScroll:true})}
  const delta=tar.getBoundingClientRect().top;
- scrollTo({top:scrollY+delta-(k==='faultStory'?0:bar.offsetHeight>0?Math.min(78,bar.offsetHeight):70),behavior:!motion.matches&&smooth&&Math.abs(delta)<H*2.2?'smooth':'instant'});
+ const fullScreen=k==='faultStory'||k==='contact';
+ const inset=fullScreen?0:bar.offsetHeight>0?Math.min(78,bar.offsetHeight):70;
+ scrollTo({top:scrollY+delta-inset,behavior:!motion.matches&&smooth&&Math.abs(delta)<H*2.2?'smooth':'instant'});
 }
 function route(k){try{if(location.hash!=='#'+k)history.pushState(null,'','#'+k)}catch{}navTo(k)}
 all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
